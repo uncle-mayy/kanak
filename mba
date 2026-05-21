@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kanak's MBA Decision — College Comparison Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --paper: #FAF7F2;
+    --ink: #1A1610;
+    --ink-soft: #3D3628;
+    --ink-muted: #8A7F6E;
+    --gold: #C49A2A;
+    --gold-light: #F0D98A;
+    --teal: #1B6B5A;
+    --teal-light: #D4EDE7;
+    --coral: #C24A2A;
+    --coral-light: #F5E0D9;
+    --purple: #4A3580;
+    --purple-light: #E8E3F5;
+    --border: rgba(26,22,16,0.1);
+    --border-strong: rgba(26,22,16,0.22);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 4.5rem 6vw 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 60px,
+      rgba(196,154,42,0.04) 60px,
+      rgba(196,154,42,0.04) 61px
+    );
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.1s forwards;
+  }
+  .header-label::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    max-width: 700px;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.2s forwards;
+  }
+  header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .header-sub {
+    font-size: 15px;
+    color: rgba(245,240,232,0.6);
+    max-width: 520px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.3s forwards;
+  }
+  .header-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.4s forwards;
+  }
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 5px 14px;
+    border-radius: 100px;
+    border: 1px solid rgba(245,240,232,0.2);
+    color: rgba(245,240,232,0.7);
+    letter-spacing: 0.04em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV BAR ── */
+  nav {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 0 6vw;
+    display: flex;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-muted);
+    padding: 14px 16px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover { color: var(--ink); border-bottom-color: var(--gold); }
+
+  /* ── LAYOUT ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 0 6vw 6rem; }
+
+  section { padding-top: 4rem; }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-strong);
+    max-width: 60px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2rem;
+    line-height: 1.2;
+  }
+
+  /* ── STATS GRID ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+  .college-card {
+    background: var(--paper);
+    padding: 1.8rem;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .college-card:hover { background: var(--cream); }
+  .college-card.featured {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .college-card.featured:hover { background: #2A2418; }
+  .college-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+  .badge-gold { background: var(--gold-light); color: #7A5A00; }
+  .badge-muted { background: var(--cream); color: var(--ink-muted); border: 1px solid var(--border-strong); }
+  .badge-purple { background: var(--purple-light); color: var(--purple); }
+  .college-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .college-location {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 1.4rem;
+  }
+  .featured .college-location { color: rgba(245,240,232,0.5); }
+  .stat-item { margin-bottom: 0.75rem; }
+  .stat-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+  .featured .stat-label { color: rgba(245,240,232,0.45); }
+  .stat-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .featured .stat-value { color: var(--cream); }
+  .stat-value.highlight { color: var(--gold); font-weight: 600; }
+  .stat-divider { height: 1px; background: var(--border); margin: 1rem 0; }
+  .featured .stat-divider { background: rgba(245,240,232,0.12); }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table { width: 100%; border-collapse: collapse; margin-bottom: 3rem; }
+  .compare-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-align: left;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border-strong);
+    background: var(--cream);
+  }
+  .compare-table th:first-child { border-radius: 8px 0 0 0; }
+  .compare-table th:last-child { border-radius: 0 8px 0 0; }
+  .compare-table td {
+    padding: 12px 16px;
+    font-size: 13.5px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: var(--cream); }
+  .compare-table td:first-child {
+    font-weight: 500;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-family: 'DM Mono', monospace;
+    color: var(--ink-muted);
+  }
+  .tc-best { color: var(--teal); font-weight: 500; }
+  .tc-mid  { color: var(--ink-soft); }
+  .tc-note { color: var(--ink-muted); font-size: 12px; }
+
+  /* ── PROS/CONS ── */
+  .pc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .pc-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .pc-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .pc-group-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    margin-top: 1rem;
+  }
+  .pc-group-label.pros { color: var(--teal); }
+  .pc-group-label.cons { color: var(--coral); }
+  .pc-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .pc-list li {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 8px;
+    line-height: 1.45;
+  }
+  .pc-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .dot-pro { background: var(--teal); }
+  .dot-con { background: var(--coral); }
+
+  /* ── KANAK'S FACTORS ── */
+  .factors-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+  .factor-cell {
+    background: var(--paper);
+    padding: 1.4rem 1.6rem;
+    transition: background 0.2s;
+  }
+  .factor-cell:hover { background: var(--cream); }
+  .factor-icon {
+    font-size: 18px;
+    margin-bottom: 0.5rem;
+  }
+  .factor-title {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.4rem;
+    font-family: 'DM Mono', monospace;
+  }
+  .factor-text {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .factor-winner {
+    display: inline-block;
+    margin-top: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .winner-xlri-j { background: var(--teal-light); color: var(--teal); }
+  .winner-xlri-d { background: var(--purple-light); color: var(--purple); }
+  .winner-tie    { background: var(--cream); color: var(--ink-muted); border: 1px solid var(--border-strong); }
+
+  /* ── VERDICT ── */
+  .verdict-box {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 16px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+  .verdict-box::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 18rem;
+    color: rgba(196,154,42,0.07);
+    position: absolute;
+    top: -3rem;
+    left: 1rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .verdict-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .verdict-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .verdict-headline em { font-style: italic; color: var(--gold); }
+  .verdict-body {
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+    max-width: 780px;
+    position: relative;
+  }
+  .verdict-body p + p { margin-top: 1rem; }
+  .verdict-body strong { color: var(--cream); font-weight: 500; }
+
+  /* ── SUMMARY SCORECARD ── */
+  .scorecard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 3rem;
+  }
+  .score-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+    text-align: center;
+  }
+  .score-card.winner {
+    background: var(--ink);
+    border-color: var(--gold);
+    color: var(--cream);
+  }
+  .score-name {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 0.5rem;
+  }
+  .score-card.winner .score-name { color: rgba(245,240,232,0.5); }
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .score-card.winner .score-num { color: var(--gold); }
+  .score-label { font-size: 12px; color: var(--ink-muted); }
+  .score-card.winner .score-label { color: rgba(245,240,232,0.5); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    padding: 2rem 6vw;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .stats-grid, .pc-grid, .scorecard { grid-template-columns: 1fr; }
+    .factors-grid { grid-template-columns: 1fr; }
+    nav { overflow-x: auto; }
+    nav a { white-space: nowrap; }
+  }
+
+  /* ── SCROLL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">MBA Decision Report · 2026</div>
+  <h1>Kanak's B-School<br><em>Dilemma, Decoded.</em></h1>
+  <p class="header-sub">A thorough comparison of IIM Mumbai, XLRI Jamshedpur, and XLRI Delhi — with a clear recommendation at the end.</p>
+  <div class="header-pills">
+    <span class="pill">IIM Mumbai · NIRF #6</span>
+    <span class="pill">XLRI Jamshedpur · NIRF #8</span>
+    <span class="pill">XLRI Delhi · NIRF #9</span>
+    <span class="pill">HRM Focus</span>
+    <span class="pill">Based in Delhi</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#overview">Overview</a>
+  <a href="#comparison">Comparison</a>
+  <a href="#proscons">Pros & Cons</a>
+  <a href="#kanak">Kanak's Factors</a>
+  <a href="#verdict">Verdict</a>
+</nav>
+
+<main>
+
+  <!-- SECTION 1: Overview Stats -->
+  <section id="overview">
+    <div class="section-eyebrow">01 — The Contenders</div>
+    <h2 class="section-title">At a glance</h2>
+
+    <div class="stats-grid reveal">
+      <!-- IIM Mumbai -->
+      <div class="college-card">
+        <span class="college-badge badge-muted">IIM Mumbai</span>
+        <div class="college-name">IIM Mumbai</div>
+        <div class="college-location">Powai, Mumbai · Formerly NITIE</div>
+        <div class="stat-item">
+          <div class="stat-label">NIRF 2025 Rank</div>
+          <div class="stat-value">#6 in Management</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Avg. Package (Top 50%)</div>
+          <div class="stat-value highlight">₹34.5 LPA</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Highest Package (2026)</div>
+          <div class="stat-value">₹71.4 LPA</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-label">Total Fees</div>
+          <div class="stat-value">~₹21 Lakhs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Established</div>
+          <div class="stat-value">1963 (IIM brand since 2022)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Core Strength</div>
+          <div class="stat-value">Operations, Supply Chain, FMCG</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Placement Rate</div>
+          <div class="stat-value">100%</div>
+        </div>
+      </div>
+
+      <!-- XLRI Jamshedpur — featured -->
+      <div class="college-card featured">
+        <span class="college-badge badge-gold">⭐ Recommended</span>
+        <div class="college-name">XLRI Jamshedpur</div>
+        <div class="college-location">Jamshedpur, Jharkhand · Est. 1949</div>
+        <div class="stat-item">
+          <div class="stat-label">NIRF 2025 Rank</div>
+          <div class="stat-value">#8 in Management</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Avg. Package (2026)</div>
+          <div class="stat-value highlight">₹31.4 LPA</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Highest Package (2026)</div>
+          <div class="stat-value">₹59 LPA domestic · ₹1.1 Cr intl</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-label">Total Fees</div>
+          <div class="stat-value">~₹26–28 Lakhs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Established</div>
+          <div class="stat-value">1949 — India's oldest private B-school</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Core Strength</div>
+          <div class="stat-value">#1 HRM in India, Consulting, BFSI</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Placement Rate</div>
+          <div class="stat-value">100% (consistently)</div>
+        </div>
+      </div>
+
+      <!-- XLRI Delhi -->
+      <div class="college-card">
+        <span class="college-badge badge-purple">XLRI Delhi</span>
+        <div class="college-name">XLRI Delhi-NCR</div>
+        <div class="college-location">Jhajjar, Haryana · Near Gurugram</div>
+        <div class="stat-item">
+          <div class="stat-label">NIRF 2025 Rank</div>
+          <div class="stat-value">#9 in Management</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Avg. Package (2025–26)</div>
+          <div class="stat-value highlight">₹31.08 LPA</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Highest Package</div>
+          <div class="stat-value">₹75 LPA (shared pool)</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-label">Total Fees</div>
+          <div class="stat-value">~₹26–28 Lakhs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Established</div>
+          <div class="stat-value">2017 — newer campus</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Core Strength</div>
+          <div class="stat-value">Same curriculum as Jamshedpur</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Placement Rate</div>
+          <div class="stat-value">100% (shared placement pool)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scorecard -->
+    <div class="scorecard reveal">
+      <div class="score-card">
+        <div class="score-name">IIM Mumbai</div>
+        <div class="score-num">6</div>
+        <div class="score-label">NIRF Management Rank</div>
+      </div>
+      <div class="score-card winner">
+        <div class="score-name">XLRI Jamshedpur</div>
+        <div class="score-num">75</div>
+        <div class="score-label">Years of Legacy (est. 1949)</div>
+      </div>
+      <div class="score-card">
+        <div class="score-name">XLRI Delhi</div>
+        <div class="score-num">8</div>
+        <div class="score-label">Years Since Campus Launch</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Head-to-Head Comparison Table -->
+  <section id="comparison">
+    <div class="section-eyebrow">02 — Side By Side</div>
+    <h2 class="section-title">Head-to-head comparison</h2>
+
+    <table class="compare-table reveal">
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>IIM Mumbai</th>
+          <th>XLRI Jamshedpur</th>
+          <th>XLRI Delhi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Legacy & Brand</td>
+          <td class="tc-mid">Strong IIM brand; NITIE heritage. Rebranded 2022 — still consolidating identity.</td>
+          <td class="tc-best">75 years of unbroken legacy. India's oldest private B-school. Top-3 brand in HR circles globally.</td>
+          <td class="tc-note">Borrows the XLRI name, but only 8 years old. No independent alumni culture yet.</td>
+        </tr>
+        <tr>
+          <td>HRM Specialisation</td>
+          <td class="tc-note">Not a focus. Operations and supply chain are the core identities.</td>
+          <td class="tc-best">Ranked #1 HRM program in India. Unmatched faculty, curriculum depth, and recruiter perception.</td>
+          <td class="tc-mid">Same HRM curriculum as Jamshedpur. Identical on paper, but missing the depth of experience.</td>
+        </tr>
+        <tr>
+          <td>Alumni Network</td>
+          <td class="tc-mid">Strong IIM alumni. Mumbai location helps with corporate connect.</td>
+          <td class="tc-best">"XL Mafia" — one of India's most loyal, active alumni networks. 75 years of senior connections.</td>
+          <td class="tc-note">Thin alumni base — first batch graduated only around 2019. Network still embryonic.</td>
+        </tr>
+        <tr>
+          <td>Placements (2026)</td>
+          <td class="tc-mid">₹34.5 LPA avg (top 50%); 200+ recruiters; consulting, BFSI, FMCG.</td>
+          <td class="tc-best">₹31.4 LPA avg; median ₹29 LPA; McKinsey, BCG, Bain, Goldman Sachs, Amazon.</td>
+          <td class="tc-mid">Same shared placement pool as Jamshedpur. 5–10% gap in recruiter preference.</td>
+        </tr>
+        <tr>
+          <td>Top Recruiters</td>
+          <td class="tc-mid">McKinsey, HDFC, Nestlé, L'Oréal, Microsoft, Kearney, KPMG, Accenture.</td>
+          <td class="tc-best">McKinsey, BCG, Bain, Goldman Sachs, HUL, ITC, P&G, TAS, Amazon, EY Parthenon.</td>
+          <td class="tc-mid">Same as Jamshedpur (shared pool). Rothschild, JPMC, Accenture Strategy, P&G.</td>
+        </tr>
+        <tr>
+          <td>Campus Life & Culture</td>
+          <td class="tc-mid">Mumbai campus with 67 acres. Good infrastructure but in a city — less immersive.</td>
+          <td class="tc-best">Iconic "XL Culture." 50-acre residential campus. Legendary senior-junior bonds. Fully immersive.</td>
+          <td class="tc-note">Modern campus near Gurugram. Culture still forming — lacks the depth of the Jamshedpur experience.</td>
+        </tr>
+        <tr>
+          <td>Location for Kanak</td>
+          <td class="tc-note">Mumbai — farthest from Delhi family. Expensive city. Full relocation needed.</td>
+          <td class="tc-mid">Jamshedpur — ~8 hours from Delhi by train. Manageable visits. Forces healthy separation.</td>
+          <td class="tc-best">Near Gurugram — can visit family on weekends. Minimal distance stress.</td>
+        </tr>
+        <tr>
+          <td>Cost & ROI</td>
+          <td class="tc-best">Lowest fees (~₹21L) with strong packages. Best pure ROI on paper.</td>
+          <td class="tc-mid">Higher fees (~₹26–28L). ROI is strong given package range and alumni network value.</td>
+          <td class="tc-mid">Same fees as Jamshedpur. Marginally lower packages. Slightly lower ROI.</td>
+        </tr>
+        <tr>
+          <td>Discipline (HRM)</td>
+          <td class="tc-note">Not an HRM-specific concern. Standard B-school academic rigour.</td>
+          <td class="tc-mid">Jesuit philosophy — structured, ethical leadership focus. Academically rigorous but culture is warm.</td>
+          <td class="tc-mid">Identical Jesuit/HRM discipline as Jamshedpur. Choosing Delhi doesn't change this at all.</td>
+        </tr>
+        <tr>
+          <td>Accreditations</td>
+          <td class="tc-mid">AICTE, Ministry of Education. NIRF top-10 standing.</td>
+          <td class="tc-best">AACSB + AMBA + NBA. Triple-crown equivalent. QS World Masters Rankings #141–150.</td>
+          <td class="tc-mid">AACSB + AMBA (shared accreditation under XLRI umbrella).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION 3: Pros & Cons -->
+  <section id="proscons">
+    <div class="section-eyebrow">03 — Strengths & Weaknesses</div>
+    <h2 class="section-title">What each school offers — and doesn't</h2>
+
+    <div class="pc-grid reveal">
+      <div class="pc-card">
+        <div class="pc-card-title">IIM Mumbai</div>
+        <div class="pc-group-label pros">Strengths</div>
+        <ul class="pc-list">
+          <li><span class="pc-dot dot-pro"></span>IIM brand — globally recognisable and government-backed</li>
+          <li><span class="pc-dot dot-pro"></span>Mumbai location = India's financial capital, constant industry exposure</li>
+          <li><span class="pc-dot dot-pro"></span>Lowest fees (~₹21L) among the three — best raw ROI</li>
+          <li><span class="pc-dot dot-pro"></span>Strong for ops, supply chain, FMCG, and consulting</li>
+          <li><span class="pc-dot dot-pro"></span>100% placements; McKinsey, Nestlé, L'Oréal among recruiters</li>
+        </ul>
+        <div class="pc-group-label cons">Weaknesses</div>
+        <ul class="pc-list">
+          <li><span class="pc-dot dot-con"></span>Rebranded from NITIE in 2022 — still building IIM identity</li>
+          <li><span class="pc-dot dot-con"></span>Operations-focused, not the right fit if HR is the goal</li>
+          <li><span class="pc-dot dot-con"></span>Farthest from Delhi — full relocation, most disruptive personally</li>
+          <li><span class="pc-dot dot-con"></span>Alumni network still consolidating under new brand</li>
+          <li><span class="pc-dot dot-con"></span>NITIE's ops reputation may shadow IIM branding for a few more years</li>
+        </ul>
+      </div>
+
+      <div class="pc-card" style="border-color: var(--gold);">
+        <div class="pc-card-title" style="color: var(--ink);">XLRI Jamshedpur <span style="font-size:11px; color: var(--gold); font-family:'DM Mono',monospace; letter-spacing:0.06em;">★ PICK</span></div>
+        <div class="pc-group-label pros">Strengths</div>
+        <ul class="pc-list">
+          <li><span class="pc-dot dot-pro"></span>India's oldest private B-school — 75 years of unmatched legacy</li>
+          <li><span class="pc-dot dot-pro"></span>India's #1 HRM program, dominant in that domain</li>
+          <li><span class="pc-dot dot-pro"></span>Legendary "XL Culture" — truly transformative residential experience</li>
+          <li><span class="pc-dot dot-pro"></span>"XL Mafia" alumni network — most loyal in Indian B-schools</li>
+          <li><span class="pc-dot dot-pro"></span>Top-tier consulting access: McKinsey, BCG, Bain, EY Parthenon</li>
+          <li><span class="pc-dot dot-pro"></span>Forces immersion — being away from comfort zones drives growth</li>
+          <li><span class="pc-dot dot-pro"></span>Triple accreditation: AACSB + AMBA + NBA</li>
+        </ul>
+        <div class="pc-group-label cons">Weaknesses</div>
+        <ul class="pc-list">
+          <li><span class="pc-dot dot-con"></span>Jamshedpur is remote — humid, no major airport, limited city life</li>
+          <li><span class="pc-dot dot-con"></span>~8 hours from Delhi; family visits need planning</li>
+          <li><span class="pc-dot dot-con"></span>Jesuit academic discipline — structured and demanding</li>
+          <li><span class="pc-dot dot-con"></span>Higher fees than IIM Mumbai</li>
+        </ul>
+      </div>
+
+      <div class="pc-card">
+        <div class="pc-card-title">XLRI Delhi-NCR</div>
+        <div class="pc-group-label pros">Strengths</div>
+        <ul class="pc-list">
+          <li><span class="pc-dot dot-pro"></span>Same XLRI brand, curriculum, and faculty as Jamshedpur</li>
+          <li><span class="pc-dot dot-pro"></span>Unified placement pool — same recruiters, similar packages</li>
+          <li><span class="pc-dot dot-pro"></span>Near Gurugram — excellent NCR corporate access</li>
+          <li><span class="pc-dot dot-pro"></span>Family and friends in Delhi — low personal disruption</li>
+          <li><span class="pc-dot dot-pro"></span>Modern, new-age campus infrastructure</li>
+        </ul>
+        <div class="pc-group-label cons">Weaknesses</div>
+        <ul class="pc-list">
+          <li><span class="pc-dot dot-con"></span>Only 8 years old — no independent legacy or campus culture</li>
+          <li><span class="pc-dot dot-con"></span>Alumni network is embryonic — no "XL Mafia" equivalent yet</li>
+          <li><span class="pc-dot dot-con"></span>5–10% recruiter preference gap vs Jamshedpur in reality</li>
+          <li><span class="pc-dot dot-con"></span>Proximity to home can dilute the B-school immersion benefit</li>
+          <li><span class="pc-dot dot-con"></span>Often seen as a backup to Jamshedpur — perception matters</li>
+          <li><span class="pc-dot dot-con"></span>HRM discipline is identical — choosing Delhi doesn't ease that</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Kanak's Specific Factors -->
+  <section id="kanak">
+    <div class="section-eyebrow">04 — Her Situation Specifically</div>
+    <h2 class="section-title">Mapping the factors to Kanak's life</h2>
+
+    <div class="factors-grid reveal">
+      <div class="factor-cell">
+        <div class="factor-icon">🏠</div>
+        <div class="factor-title">Family & Home Proximity</div>
+        <div class="factor-text">She's from Delhi. XLRI Delhi wins this — Jhajjar/Gurugram is practically a day trip. Jamshedpur is ~8 hours. Mumbai is a full relocation. But being near home for 2 years of MBA can become a distraction, especially with the intensity of XLRI's program.</div>
+        <span class="factor-winner winner-xlri-d">XLRI Delhi wins, but…</span>
+      </div>
+      <div class="factor-cell">
+        <div class="factor-icon">📚</div>
+        <div class="factor-title">HRM Career Goals</div>
+        <div class="factor-text">If HR or people management is even remotely in the picture, XLRI Jamshedpur is the undisputed answer. IIM Mumbai doesn't compete in this domain. And while XLRI Delhi has the same curriculum, the Jamshedpur label carries 75 years of HRM dominance in recruiters' minds.</div>
+        <span class="factor-winner winner-xlri-j">XLRI Jamshedpur wins</span>
+      </div>
+      <div class="factor-cell">
+        <div class="factor-icon">🎓</div>
+        <div class="factor-title">The Discipline Question</div>
+        <div class="factor-text">She's worried about XLRI's HRM discipline — the Jesuit-inspired structured academic culture. Here's what she needs to know: this discipline is identical at both XLRI campuses. The curriculum, the rigour, the philosophy — same. Choosing Delhi doesn't soften this at all.</div>
+        <span class="factor-winner winner-tie">Same at both XLRI campuses</span>
+      </div>
+      <div class="factor-cell">
+        <div class="factor-icon">🔥</div>
+        <div class="factor-title">Academic Focus & Immersion</div>
+        <div class="factor-text">Distance from comfort zones is a feature, not a bug. Students at Jamshedpur consistently report that the separation from family and city life forces them to invest fully — in academics, in peer relationships, in the XL community. Being near Delhi can mean going home every weekend instead of building that depth.</div>
+        <span class="factor-winner winner-xlri-j">XLRI Jamshedpur wins</span>
+      </div>
+      <div class="factor-cell">
+        <div class="factor-icon">🤝</div>
+        <div class="factor-title">Alumni Network & Career Support</div>
+        <div class="factor-text">The "XL Mafia" is one of India's most active alumni networks — spanning decades. XLRI Delhi's first batch graduated around 2019. There is simply no comparison in terms of how much senior alumni can help with post-MBA career navigation. This gap is enormous and lasts a lifetime.</div>
+        <span class="factor-winner winner-xlri-j">XLRI Jamshedpur wins decisively</span>
+      </div>
+      <div class="factor-cell">
+        <div class="factor-icon">💰</div>
+        <div class="factor-title">Fees, Packages & ROI</div>
+        <div class="factor-text">IIM Mumbai has lowest fees (~₹21L) with the highest average package — best pure ROI. Both XLRIs cost ~₹26–28L with similar packages. The Jamshedpur premium over Delhi is minimal on paper, but the alumni network and brand perception deliver long-tail returns that don't show in a placement brochure.</div>
+        <span class="factor-winner winner-tie">IIM Mumbai on raw ROI, Jamshedpur long-term</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Verdict -->
+  <section id="verdict">
+    <div class="section-eyebrow">05 — The Verdict</div>
+    <h2 class="section-title">Our recommendation</h2>
+
+    <div class="verdict-box reveal">
+      <div class="verdict-label">Final recommendation for Kanak</div>
+      <div class="verdict-headline">Go to <em>XLRI Jamshedpur.</em><br>The distance is temporary. The advantage is permanent.</div>
+      <div class="verdict-body">
+        <p><strong>IIM Mumbai is a strong school, but it's not the right one here.</strong> Its core identity is operations, supply chain, and industrial engineering — not HR. Unless Kanak wants to fully pivot away from HR, that IIM brand name doesn't translate to the same dominance in her chosen domain that XLRI Jamshedpur provides. The fees advantage is real, but it's outweighed by the specialisation mismatch.</p>
+        <p><strong>XLRI Delhi is the comfort choice, not the smart one.</strong> It's only 8 years old. The "XLRI brand" she'd be borrowing is the Jamshedpur brand. She'd get the name on paper, but miss out on the culture, the deep alumni loyalty, the lived campus experience, and the recruiter-familiarity that 75 years of Jamshedpur's track record have built. When a recruiter from McKinsey or Unilever sees "XLRI" on a resume, they're thinking Jamshedpur — and that perception gap, while small today, will matter in competitive shortlisting.</p>
+        <p><strong>On the discipline concern:</strong> it applies equally at both XLRI campuses. The Jesuit academic philosophy, the structured HRM curriculum, the rigour — all identical. She won't escape any of that by choosing Delhi. What she will escape is the forced immersion — and that's precisely what makes the Jamshedpur experience so transformative. Students from comfortable city backgrounds who go to Jamshedpur consistently report that the "removal from comfort" was the single biggest growth driver of their MBA.</p>
+        <p><strong>The family distance is real but manageable.</strong> Two years. She can travel home during major breaks. And on the other side of those two years, she'll have the strongest HRM credential in India, a deeply loyal alumni network that actively helps its own, and a campus experience that can't be replicated anywhere else in the country.</p>
+        <p>You're right to recommend Jamshedpur. Tell her: <em>the harder choice is almost always the right one.</em></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Prepared for Kanak · MBA Decision Analysis 2026 · All placement data from official XLRI and IIM Mumbai placement reports
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
